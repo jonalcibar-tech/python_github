@@ -17,7 +17,7 @@ class Plant:
     def set_height(self, height: float = 0.0) -> float:
         if height >= 0:
             self._height = height
-            print(f"{self._name} height updated: {self._height}cm")
+            # print(f"{self._name} height updated: {self._height}cm")
             return (self._height)
         else:
             print("Error, height can't be negative. Set to 0.0")
@@ -26,7 +26,6 @@ class Plant:
     def set_age(self, age: int) -> int:
         if age >= 0:
             self._age = + age
-            print(f"{self._name} age updated: {self._age} days")
             return (self._age)
         else:
             print("Error, age can't be negative. Set to 0")
@@ -47,20 +46,25 @@ class Plant:
     def age(self, days: int) -> None:
         self._age = Plant.set_age(self, self._age + days)
         # plant grows when aged
-        self.grow(days)
+        self.grow(days * self._growth_rate)
         self._age_call += 1
 
-    def grow(self, days: int) -> None:
-        height_increase: float = days * self._growth_rate
-        self._height = Plant.set_height(self, self._height + height_increase)
-        self._grow_call =+ 1
-
+    def grow(self, size: float = 0) -> None:
+        self._height = self.set_height(size + self._height)
+        self._grow_call += 1
+    
     @staticmethod
     def older_than_year(days):
         if days > 365:
             print (f"Is {days} days more than a year? -> True")
         else:
             print (f"Is {days} days more than a year? -> False")
+    
+    def garden_statistics(self):
+        print(f"[statistics for {self._name}]")
+        print(f"Stats: {self._grow_call} grow, {self._age_call} age, ", end=" ");
+        print(f"{self._show_call} show" )
+        if (self._plant_type) == "tree": print(f"{self._shade_call} shade")
 
 
 class Flower(Plant):
@@ -76,22 +80,22 @@ class Flower(Plant):
         # when blooming seeds are created, therefore new flowers
         new_flower = Seed(name = self._name, plant_type = self._plant_type)
         plants.append(new_flower)
-        Flower.show(self)
 
     def show(self) -> None:
-        print("=== Flower")
         Plant.show(self)
         print(f"Color : {self._color}")
         if self._bloom:
             print(f"{self._name} is blooming beautifully!")
+            if (self._plant_type == "seed"): print(f"Seeds: {self._seeds_number}")
             # little stupid but here we are telling the function to print
             # not the flower seeds (none) but seeds_number in appended
             # new_flower, because the blooming flower has no seeds_number 
             # and newflower (last flower in plants[] list) is itself 
             # a flower and plant being a subclass of both of them. 
-            print(f"Seeds: {Seed.get_seeds_number(plants[len(plants)-1])}")
+            #print(f"Seeds: {Seed.get_seeds_number(plants[len(plants)-1])}")
         else:
             print(f"{self._name} has not bloomed yet")
+            print("Seeds: 0")
 
 
 # by subject a seed is itself a Flower therefore a Plant, though seed numbers
@@ -99,7 +103,7 @@ class Flower(Plant):
 class Seed(Flower):
     def __init__(self, name: str, plant_type: str = "", height: float = 0,
                  age: int = 0, color: str = "", bloom: bool = False,
-                 seeds_number: int = 42) -> None:
+                 seeds_number: int = 0) -> None:
         super().__init__(name, plant_type, height, age, color, bloom,)
         self._seeds_number = seeds_number
 
@@ -110,20 +114,21 @@ class Seed(Flower):
 class Tree(Plant):
     def __init__(self, name: str, plant_type: str = "",
                  height: float = 0, age: int = 0,
-                 trunk_diam: float = 0) -> None:
+                 trunk_diam: float = 0, shade_call: int = 0) -> None:
         super().__init__(name, plant_type, height, age)
         self._trunk_diam = trunk_diam
+        self._shade_call = shade_call
 
     def shade(self) -> None:
         if self._trunk_diam and self._height:
             print(f"Tree {self._name} now produces a shade of "
                   f"{round(self._height, 1)}cm long and "
                   f"{round(self._trunk_diam, 1)}cm wide.")
+            self._shade_call += 1
         else:
             print(f"Tree {self._name} produces no shade")
 
     def show(self) -> None:
-        print("=== Tree")
         Plant.show(self)
         print(f"Trunk diameter: {round(self._trunk_diam, 1)}")
 
@@ -134,37 +139,51 @@ class Anonymous(Plant):
         super().__init__(name, plant_type, height, age)
         Plant.show(self)
 
-
-
-
-
+# ***********************************************************************
 plants = [] #mantains plants external. can be modified by classes
 def main() -> None:
-    plant1 = Flower("Rose", "Flower", 15.0, 10, "red", False)
-    plant2 = Tree("Oak", "Tree", 200.0, 365, 5.0)
+    plant1 = Flower("Rose", "flower", 15.0, 10, "red", False)
+    plant2 = Tree("Oak", "tree", 200.0, 365, 5.0)
     # plant3 = Plant("Cactus", "", -2, 90)
-    plant4 = Flower("Sunflower", "Flower", 80.0, 45, "yellow", False)
-    # plant5 = Tree("Fern", "Tree", 15.0, 120)
-    #plant6 = Vegetable("Tomato", "Vegetable", 5.0, 10, "April", 2.1, 0, 0.4761)
+    plant4 = Seed("Sunflower", "seed", 80.0, 45, "yellow", False)
+    # plant5 = Tree("Fern", "tree", 15.0, 120)
+    #plant6 = Vegetable("Tomato", "vegetable", 5.0, 10, "April", 2.1, 0, 0.4761)
     plants = [plant1, plant2, plant4]
     print("=== Garden statistics")
     print("=== Check year-old ===")
     Plant.older_than_year(30)
     Plant.older_than_year(400)
-
-"""
-        if isinstance(i, Flower):
+    for i in plants:
+        if(i._plant_type == "flower"):
             print("=== Flower")
             Flower.show(i)
-            print(f"[asking the {i._name} to bloom]")
+            Plant.garden_statistics(i)
+            print(f"[asking the {i._name} to grow and bloom]")
+            Plant.grow(i, 8.0)
             Flower.bloom(i)
-        elif isinstance(i, Tree):
+            Flower.show(i)
+            Plant.garden_statistics(i)
+        if(i._plant_type == "tree"):
             print("=== Tree")
             Tree.show(i)
+            Plant.garden_statistics(i)
             print(f"[asking the {i._name} to produce shade]")
             Tree.shade(i)
-    Flower.bloom(plant4)
-""" 
+            Plant.garden_statistics(i)
+        if(i._plant_type == "seed"):
+            print("=== Seed")
+            Seed.show(i)
+            print(f"[make {i._name} grow, age and bloom")
+            Plant.grow(i, 30)
+            Plant.age(i, 20)
+            Flower.bloom(i)
+            Seed.show(i)
+            Plant.garden_statistics(i)
+
+
+
+
+
 
 if __name__ == "__main__":
     main()
