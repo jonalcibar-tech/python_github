@@ -1,3 +1,5 @@
+plants = [] #mantains plants external. can be modified by classes
+
 class Plant:
 
     def __init__(self, name: str, height: float = 0, age: int = 0,
@@ -51,13 +53,13 @@ class Plant:
         self._grow_call += 1
     
     @staticmethod
-    def older_than_year(days: int) -> None:
+    def older_than_year(days):
         if days > 365:
             print (f"Is {days} days more than a year? -> True")
         else:
             print (f"Is {days} days more than a year? -> False")
     
-    def garden_statistics(self) -> None:
+    def garden_statistics(self):
         print(f"[statistics for {self.name}]")
         print(f"Stats: {self._grow_call} grow, {self._age_call} age, ", end=" ");
         print(f"{self._show_call} show" )
@@ -96,9 +98,9 @@ class Seed(Flower):
         return(self._seeds_number)
 
     def bloom(self, SEEDS_PER_BLOOM) -> None:
-        super().bloom
+        super().bloom()
         for i in range(SEEDS_PER_BLOOM):
-            new_seed = Seed(name = self.name, height = 0.0, color = self._color)
+            new_seed = Plant(self.name, self._height, self._color)
             plants.append(new_seed)
         self._seeds_number += SEEDS_PER_BLOOM
     
@@ -134,7 +136,7 @@ class Anonymous(Plant):
         super().__init__(name, height, age)
 
 # ***********************************************************************
-plants = [] #mantains plants external. can be modified by classes
+
 def main() -> None:
     plant1 = Flower("Rose", 15.0, 10, "red", False)
     plant2 = Tree("Oak", 200.0, 365, 5.0)
@@ -146,7 +148,7 @@ def main() -> None:
     plants.append(plant2)
     plants.append(plant3)
     plants.append(plant4)
-    SEEDS_PER_BLOOM = 42
+    SEEDS_PER_BLOOM = 5
     print("=== Garden statistics")
     print("=== Check year-old ===")
     Plant.older_than_year(30)
@@ -157,17 +159,17 @@ def main() -> None:
             i.show()
             i.garden_statistics()
             print(f"[asking the {i.name} to grow and bloom]")
-            i.grow(8.0)
-            i.bloom()
-            i.show()
-            i.garden_statistics()
+            Plant.grow(i, 8.0)
+            Flower.bloom(i)
+            Flower.show(i)
+            Plant.garden_statistics(i)
         if isinstance(i, Tree):
             print("=== Tree")
-            i.show()
-            i.garden_statistics()
+            Tree.show(i)
+            Plant.garden_statistics(i)
             print(f"[asking the {i.name} to produce shade]")
-            i.shade()
-            i.garden_statistics()
+            Tree.shade(i)
+            Plant.garden_statistics(i)
         if isinstance(i, Seed):
             print("=== Seed")
             i.show()
@@ -177,16 +179,14 @@ def main() -> None:
             i.bloom(SEEDS_PER_BLOOM)
             i.show()
             i.garden_statistics()
-            # grow will show 2 instead of 1 in subject example because
-            # my program assumes that when a plant is ages it grows
-            # according to my program
         if isinstance(i, Anonymous):
             print("=== Anonymous")
-            i.show()
-            i.garden_statistics()
+            Plant.show(i)
+            Plant.garden_statistics(i)
 
     print(len(plants))
-
+    for i in plants:
+        print(i.name)
 
 if __name__ == "__main__":
     main()
