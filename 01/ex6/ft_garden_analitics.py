@@ -53,13 +53,13 @@ class Plant:
         self._grow_call += 1
     
     @staticmethod
-    def older_than_year(days):
+    def older_than_year(days: int) -> None:
         if days > 365:
             print (f"Is {days} days more than a year? -> True")
         else:
             print (f"Is {days} days more than a year? -> False")
     
-    def garden_statistics(self):
+    def garden_statistics(self) -> None:
         print(f"[statistics for {self.name}]")
         print(f"Stats: {self._grow_call} grow, {self._age_call} age, ", end=" ");
         print(f"{self._show_call} show" )
@@ -97,7 +97,7 @@ class Seed(Flower):
     def get_seeds_number(self) -> int:
         return(self._seeds_number)
 
-    def bloom(self, SEEDS_PER_BLOOM) -> None:
+    def bloom(self, SEEDS_PER_BLOOM: int) -> None:
         super().bloom()
         for i in range(SEEDS_PER_BLOOM):
             new_seed = Plant(self.name, self._height, self._color)
@@ -159,17 +159,17 @@ def main() -> None:
             i.show()
             i.garden_statistics()
             print(f"[asking the {i.name} to grow and bloom]")
-            Plant.grow(i, 8.0)
-            Flower.bloom(i)
-            Flower.show(i)
-            Plant.garden_statistics(i)
+            i.grow(8.0)
+            i.bloom()
+            i.show()
+            i.garden_statistics()
         if isinstance(i, Tree):
             print("=== Tree")
-            Tree.show(i)
-            Plant.garden_statistics(i)
+            i.show()
+            i.garden_statistics()
             print(f"[asking the {i.name} to produce shade]")
-            Tree.shade(i)
-            Plant.garden_statistics(i)
+            i.shade()
+            i.garden_statistics()
         if isinstance(i, Seed):
             print("=== Seed")
             i.show()
@@ -181,8 +181,8 @@ def main() -> None:
             i.garden_statistics()
         if isinstance(i, Anonymous):
             print("=== Anonymous")
-            Plant.show(i)
-            Plant.garden_statistics(i)
+            i.show()
+            i.garden_statistics()
 
     print(len(plants))
     for i in plants:
