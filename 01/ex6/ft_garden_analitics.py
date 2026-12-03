@@ -48,18 +48,18 @@ class Plant:
     def grow(self, size: float = 0) -> None:
         self._height = self.set_height(size + self._height)
         self._grow_call += 1
-    
+
     @staticmethod
     def older_than_year(days: int) -> None:
         if days > 365:
-            print (f"Is {days} days more than a year? -> True")
+            print(f"Is {days} days more than a year? -> True")
         else:
-            print (f"Is {days} days more than a year? -> False")
-    
+            print(f"Is {days} days more than a year? -> False")
+
     def garden_statistics(self) -> None:
         print(f"[statistics for {self.name}]")
-        print(f"Stats: {self._grow_call} grow, {self._age_call} age, ", end=" ");
-        print(f"{self._show_call} show" )
+        print(f"Stats: {self._grow_call} grow, {self._age_call} age, "
+              f"{self._show_call} show")
         if isinstance(self, Tree): print(f"{self._shade_call} shade")
         
 
@@ -97,7 +97,7 @@ class Seed(Flower):
     def bloom(self, SEEDS_PER_BLOOM: int = 0) -> None:
         super().bloom()
         for i in range(SEEDS_PER_BLOOM):
-            new_seed = Flower(self.name, self._height, color = self._color)
+            new_seed = Flower(self.name, self._height, color=self._color)
             plants.append(new_seed)
         self._seeds_number += SEEDS_PER_BLOOM
     
@@ -187,83 +187,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-
-
-"""
-ft_garden_analytics
-
-Directory: ex6/
-Files to Submit: ft_garden_analytics.py
-Authorized: super(), print(), range(), round(), staticmethod(),
-classmethod()
-
-Enhance your classes from the previous exercise to display analytics. You will need to
-handle complex data relationships, use nested components and inheritance chains.
-Requirements:
-• Create a static method for the Plant class that checks if a specific age given as a
-parameter is older than a year.
-• Create a class method that allows you to create an “anonymous” plant directly
-when you do not yet have all the information.
-• Create a Seed class that inherits from Flower, and holds the number of seeds once
-the flower has bloomed. The show() method must be improved accordingly.
-• Each Plant has an internal system, implemented as a nested class, that holds
-statistical data: number of grow() calls, number of age() calls, number of show()
-calls. Encapsulation is required, as well as a display function.
-• Trees need an extra piece of statistical data: number of produce_shade() calls.
-• Finally, create a unique function, not part of any class, that displays statistics for
-any kind of plant.
-
-Note: the decorator syntax is also accepted for static and class
-methods
-
-19
-
-Code Cultivation Object-Oriented Garden Systems
-
-Example:
-$> python3 ft_garden_analytics.py
-=== Garden statistics ===
-=== Check year-old
-Is 30 days more than a year? -> False
-Is 400 days more than a year? -> True
-=== Flower
-Rose: 15.0cm, 10 days old
-Color: red
-Rose has not bloomed yet
-[statistics for Rose]
-Stats: 0 grow, 0 age, 1 show
-[asking the rose to grow and bloom]
-Rose: 23.0cm, 10 days old
-Color: red
-Rose is blooming beautifully!
-[statistics for Rose]
-Stats: 1 grow, 0 age, 2 show
-=== Tree
-Oak: 200.0cm, 365 days old
-Trunk diameter: 5.0cm
-[statistics for Oak]
-Stats: 0 grow, 0 age, 1 show
-0 shade
-[asking the oak to produce shade]
-Tree Oak now produces a shade of 200.0cm long and 5.0cm wide.
-[statistics for Oak]
-Stats: 0 grow, 0 age, 1 show
-1 shade
-=== Seed
-Sunflower: 80.0cm, 45 days old
-Color: yellow
-Sunflower has not bloomed yet
-Seeds: 0
-[make sunflower grow, age and bloom]
-Sunflower: 110.0cm, 65 days old
-Color: yellow
-Sunflower is blooming beautifully!
-Seeds: 42
-[statistics for Sunflower]
-Stats: 1 grow, 1 age, 2 show
-=== Anonymous
-Unknown plant: 0.0cm, 0 days old
-[statistics for Unknown plant]
-Stats: 0 grow, 0 age, 1 show
-"""
