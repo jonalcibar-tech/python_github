@@ -1,7 +1,4 @@
-plants = [] #mantains plants external. can be modified by classes
-
 class Plant:
-
     def __init__(self, name: str, height: float = 0, age: int = 0,
                  growth_rate: int = 0, grow_call: int = 0, age_call: int = 0,
                  show_call: int = 0) -> None:
@@ -97,10 +94,10 @@ class Seed(Flower):
     def get_seeds_number(self) -> int:
         return(self._seeds_number)
 
-    def bloom(self, SEEDS_PER_BLOOM: int) -> None:
+    def bloom(self, SEEDS_PER_BLOOM: int = 0) -> None:
         super().bloom()
         for i in range(SEEDS_PER_BLOOM):
-            new_seed = Plant(self.name, self._height, self._color)
+            new_seed = Flower(self.name, self._height, color = self._color)
             plants.append(new_seed)
         self._seeds_number += SEEDS_PER_BLOOM
     
@@ -135,9 +132,9 @@ class Anonymous(Plant):
                  age: int = 0) -> None:
         super().__init__(name, height, age)
 
-# ***********************************************************************
-
+plants: list[Plant] = []
 def main() -> None:
+
     plant1 = Flower("Rose", 15.0, 10, "red", False)
     plant2 = Tree("Oak", 200.0, 365, 5.0)
     plant3 = Seed("Sunflower", 80.0, 45, "yellow", False)
