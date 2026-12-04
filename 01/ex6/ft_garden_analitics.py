@@ -1,3 +1,7 @@
+# The output is almost identical to the subject example except when
+# plants age, because my program considers that when a plant ages it
+# autommaticly grows in function of it's  _growth:rate value
+
 class Plant:
     def __init__(self, name: str, height: float = 0, age: int = 0,
                  growth_rate: int = 0, grow_call: int = 0, age_call: int = 0,
@@ -10,12 +14,16 @@ class Plant:
         self._age_call = age_call
         self._show_call = show_call
 
+    # set:height, set_age, get_height get_age not used in program but
+    # subject requests to start "ENHANCE your classes from the
+    # previous exercise to display... to ENHANCE is not to CHANGE
     def set_height(self, height: float = 0.0) -> float:
         if height >= 0:
             self._height = height
-            # print(f"{self.name} height updated: {self._height}cm")
+            print(f"{self.name} height updated: {self._height}cm")
             return (self._height)
         else:
+            self._height = 0.0
             print("Error, height can't be negative. Set to 0.0")
             return (0.0)
 
@@ -24,7 +32,7 @@ class Plant:
             self._age = + age
             return (self._age)
         else:
-            print("Error, age can't be negative. Set to 0")
+            print("Error, age can't be negative")
             return (0)
         self._age_call += 1
 
@@ -74,7 +82,7 @@ class Flower(Plant):
         self._bloom = True
 
     def show(self) -> None:
-        Plant.show(self)
+        super().show()
         print(f"Color : {self._color}")
         if self._bloom:
             print(f"{self.name} is blooming beautifully!")
@@ -82,8 +90,9 @@ class Flower(Plant):
             print(f"{self.name} has not bloomed yet")
 
 
-# by subject a seed is itself a Flower therefore a Plant, though seed numbers
-# in a seed is ridiculous but subject says so.
+# by subject a seed is itself a Flower therefore a Plant, so we
+# update the seeds_number value (means seeds that
+# Seed(Flower(Plant))) which is icreases by SEEDS_PER_BLOOM constant
 class Seed(Flower):
     def __init__(self, name: str, height: float = 0,
                  age: int = 0, color: str = "", bloom: bool = False,
@@ -96,6 +105,8 @@ class Seed(Flower):
 
     def bloom(self, SEEDS_PER_BLOOM: int = 0) -> None:
         super().bloom()
+        # when blooming SEEDS_PER_BLOOM seeds are creatded.
+        # New seeds are of course 0 age 0 height seeds
         for i in range(SEEDS_PER_BLOOM):
             new_seed = Flower(self.name, self._height, color=self._color)
             plants.append(new_seed)
@@ -123,7 +134,7 @@ class Tree(Plant):
             print(f"Tree {self.name} produces no shade")
 
     def show(self) -> None:
-        Plant.show(self)
+        super().show()
         print(f"Trunk diameter: {round(self._trunk_diam, 1)}cm")
 
 
@@ -133,6 +144,10 @@ class Anonymous(Plant):
         super().__init__(name, height, age)
 
 
+# creating the Plant list outsideDeclare the list directly inside
+# the class body, outside of any methods. Every instance of the
+# parent class and all subclasses will read and modify the
+# exact same list in memory.
 plants: list[Plant] = []
 
 
@@ -142,8 +157,6 @@ def main() -> None:
     plant2 = Tree("Oak", 200.0, 365, 5.0)
     plant3 = Seed("Sunflower", 80.0, 45, "yellow", False)
     plant4 = Anonymous("Unknown plant")
-    # plant5 = Tree("Fern",15.0, 120)
-    # plant6 = Vegetable("Tomato", 5.0, 10, "April", 2.1, 0, 0.4761)
     plants.append(plant1)
     plants.append(plant2)
     plants.append(plant3)
