@@ -1,0 +1,11 @@
+Exception Handling: All exercises in this module require the use of
+try/except blocks for error handling. Python keywords such as ’try’,
+’except’, ’finally’, and ’raise’ are fundamental language features
+and do not need to be listed in authorized functions.
+
+You may use any built-in exception types necessary to complete the
+exercises, including but not limited to, ValueError, TypeError,
+ZeroDivisionError, FileNotFoundError, KeyError, IndexError,
+AttributeError, and the base Exception class. Each exercise
+description may include which exception types are most appropriate
+for that specific task.
