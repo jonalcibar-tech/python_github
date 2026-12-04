@@ -60,8 +60,8 @@ class Plant:
         print(f"[statistics for {self.name}]")
         print(f"Stats: {self._grow_call} grow, {self._age_call} age, "
               f"{self._show_call} show")
-        if isinstance(self, Tree): print(f"{self._shade_call} shade")
-        
+        print(f"{self._shade_call} shade") if isinstance(self, Tree) else None
+
 
 class Flower(Plant):
     def __init__(self, name: str, height: float = 0,
@@ -72,7 +72,7 @@ class Flower(Plant):
 
     def bloom(self) -> None:
         self._bloom = True
-        
+
     def show(self) -> None:
         Plant.show(self)
         print(f"Color : {self._color}")
@@ -92,7 +92,7 @@ class Seed(Flower):
         self._seeds_number = seeds_number
 
     def get_seeds_number(self) -> int:
-        return(self._seeds_number)
+        return (self._seeds_number)
 
     def bloom(self, SEEDS_PER_BLOOM: int = 0) -> None:
         super().bloom()
@@ -100,11 +100,11 @@ class Seed(Flower):
             new_seed = Flower(self.name, self._height, color=self._color)
             plants.append(new_seed)
         self._seeds_number += SEEDS_PER_BLOOM
-    
+
     def show(self) -> None:
         super().show()
         print(f"Seeds: {self._seeds_number}")
-        
+
 
 class Tree(Plant):
     def __init__(self, name: str, height: float = 0, age: int = 0,
@@ -128,11 +128,14 @@ class Tree(Plant):
 
 
 class Anonymous(Plant):
-    def __init__(self, name: str = "Anonymous", height: float = 0, 
+    def __init__(self, name: str = "Anonymous", height: float = 0,
                  age: int = 0) -> None:
         super().__init__(name, height, age)
 
+
 plants: list[Plant] = []
+
+
 def main() -> None:
 
     plant1 = Flower("Rose", 15.0, 10, "red", False)
@@ -145,13 +148,13 @@ def main() -> None:
     plants.append(plant2)
     plants.append(plant3)
     plants.append(plant4)
-    SEEDS_PER_BLOOM = 5
+    SEEDS_PER_BLOOM = 42
     print("=== Garden statistics")
     print("=== Check year-old ===")
     Plant.older_than_year(30)
     Plant.older_than_year(400)
     for i in plants:
-        if isinstance(i, Flower) and not(isinstance(i, Seed)):
+        if isinstance(i, Flower) and not (isinstance(i, Seed)):
             print("=== Flower")
             i.show()
             i.garden_statistics()
@@ -181,9 +184,6 @@ def main() -> None:
             i.show()
             i.garden_statistics()
 
-    print(len(plants))
-    for i in plants:
-        print(i.name)
 
 if __name__ == "__main__":
     main()
