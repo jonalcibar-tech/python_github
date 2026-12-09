@@ -1,5 +1,12 @@
+def input_temperature(temp_str) -> int:
 
 
+def main() -> None:
+    temp = input("Enter temperature data")
+    print
+
+if __name__ == __main__:
+    main()
 
 """
 ft_first_exception
@@ -44,4 +51,5 @@ can be raised by input_temperature().
 
 It’s up to you to properly adjust the type hints for these two
 functions. Consider this information valid for all the exercises
-and upcoming projects."""
+and upcoming projects.
+"""
