@@ -10,45 +10,43 @@ AttributeError, and the base Exception class. Each exercise
 description may include which exception types are most appropriate
 for that specific task.
 
-ex0
-    ft_first_exception
 
-    Directory: ex0/
-    Files to Submit: ft_first_exception.py
-    Authorized: int(), print()
+ex1: Agricultural Data
+Validation Pipeline
 
-    Your smart agriculture data pipeline receives temperature readings from field sensors.
+Exercise1
+ft_raise_exception
 
-    Sometimes sensors transmit corrupted data or farmers input invalid values through mo-
-    bile apps. Your data validation layer must filter out bad data before it corrupts your
+Directory: ex1/
+Files to Submit: ft_raise_exception.py
+Authorized: int(), print()
 
-    agricultural analytics.
-    Write a simple function input_temperature(temp_str) that:
-    • Takes an input string as a parameter
-    • Converts it to a number
-    • Returns the temperature as an integer
+You actually need extra control over your data. Even if the temperature is a valid num-
+ber, your plants cannot grow if it’s too cold or too hot.
 
-    Then, write a function test_temperature() that will perform the following tests on
-    input_temperature():
-    • Use a valid input ("25")
-    • Use an invalid input ("abc")
-    • Handle the case when input_temperature() fails; print an error message
-    • Show that your program keeps running despite the error
+Use your code from Exercise 0 and improve input_temperature() and test_temperature()
+as follows:
+• In input_temperature:
+◦ Check if the temperature is reasonable for plants (0 to 40 degrees Celsius,
+limits included)
+◦ Return the temperature if it’s valid; otherwise, raise an exception.
+• In test_temperature:
+◦ Add new tests with extreme values ("100", "-50")
 
-    Garden Guardian Data Engineering for Smart Agriculture
+The main part of your file will call test_temperature().
 
-    Example:
-    $> python3 ft_first_exception.py
-    === Garden Temperature ===
-    Input data is '25'
-    Temperature is now 25°C
-    Input data is 'abc'
-    Caught input_temperature error: invalid literal for int() with base 10: 'abc'
-    All tests completed - program didn't crash!
+9
 
-    You can use the base Exception class, or find out which exceptions
-    can be raised by input_temperature().
+Garden Guardian Data Engineering for Smart Agriculture
 
-    It’s up to you to properly adjust the type hints for these two
-    functions. Consider this information valid for all the exercises
-    and upcoming projects.
+Example:
+$> python3 ft_raise_exception.py
+=== Garden Temperature Checker ===
+Input data is '25'
+Temperature is now 25°C
+Input data is 'abc'
+Caught input_temperature error: invalid literal for int() with base 10: 'abc'
+Input data is '100'
+Caught input_temperature error: 100°C is too hot for plants (max 40°C)
+Input data is '-50'
+Caught input_temperature error: -50°C is too cold for plants (min 0°C)
