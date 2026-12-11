@@ -1,4 +1,4 @@
-def input_temperature(temp_str) -> int:
+def input_temperature(self: string = "") -> int:
 
 
 def main() -> None:
