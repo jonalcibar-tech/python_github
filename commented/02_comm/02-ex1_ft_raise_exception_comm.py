@@ -1,6 +1,6 @@
 """
-usando la raise ValueError de lineas 6 y 9, ValueError estandard; 
-"Caught input_temperature error: invalid literal for int() with base 10: <temp_str>"
+usando la raise ValueError de lineas 6 y 9, ValueError estandard:"Caught input_temperature error: invalid
+ literal for int() with base 10: <temp_str>"
 (que solo se activa cuando se usa un string no convertible a integro (try de linea 23)
 se cambia por un error definido dentro del parentesis y que será devuelto en "e")
 """
