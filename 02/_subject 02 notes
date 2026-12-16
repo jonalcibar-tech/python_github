@@ -10,43 +10,55 @@ AttributeError, and the base Exception class. Each exercise
 description may include which exception types are most appropriate
 for that specific task.
 
+ft_different_errors
 
-ex1: Agricultural Data
-Validation Pipeline
+Directory: ex2/
+Files to Submit: ft_different_errors.py
+Authorized: print(), open(), int()
 
-Exercise1
-ft_raise_exception
+Your garden program might encounter different types of problems. Python has differ-
+ent types of errors for different situations, and you can catch them separately or together.
 
-Directory: ex1/
-Files to Submit: ft_raise_exception.py
-Authorized: int(), print()
+Write a function garden_operations(operation_number) that contains faulty code.
+For each value of operation_number between 0 and 3, a different piece of faulty code
+will raise one of the following exception:
+• ValueError - when bad data is provided (like "abc" instead of a number to int())
+• ZeroDivisionError - when you try to divide by zero
+• FileNotFoundError - when you try to open a file that does not exist (and if it’s
+not open, no need to close() it)
+• TypeError - when you try to mix different types that cannot be mixed (did you try
+to add a string and a number?)
 
-You actually need extra control over your data. Even if the temperature is a valid num-
-ber, your plants cannot grow if it’s too cold or too hot.
+Other values of operation_number will not contain faulty code and simply return.
 
-Use your code from Exercise 0 and improve input_temperature() and test_temperature()
-as follows:
-• In input_temperature:
-◦ Check if the temperature is reasonable for plants (0 to 40 degrees Celsius,
-limits included)
-◦ Return the temperature if it’s valid; otherwise, raise an exception.
-• In test_temperature:
-◦ Add new tests with extreme values ("100", "-50")
-
-The main part of your file will call test_temperature().
-
-9
-
-Garden Guardian Data Engineering for Smart Agriculture
+Create a test_error_types() function that:
+• Shows each type of error happening
+• Catches each error and explains what went wrong
+• Demonstrates that your program continues running after each error
+• Shows how to catch multiple error types with one try: block
 
 Example:
-$> python3 ft_raise_exception.py
-=== Garden Temperature Checker ===
-Input data is '25'
-Temperature is now 25°C
-Input data is 'abc'
-Caught input_temperature error: invalid literal for int() with base 10: 'abc'
-Input data is '100'
-Caught input_temperature error: 100°C is too hot for plants (max 40°C)
-Input data is '-50'
-Caught input_temperature error: -50°C is too cold for plants (min 0°C)
+$> python3 ft_different_errors.py
+=== Garden Error Types Demo ===
+Testing operation 0...
+Caught ValueError: invalid literal for int() with base 10: 'abc'
+Testing operation 1...
+Caught ZeroDivisionError: division by zero
+Testing operation 2...
+Caught FileNotFoundError: [Errno 2] No such file or directory: '/non/existent/file'
+Testing operation 3...
+Caught TypeError: can only concatenate str (not "int") to str
+Testing operation 4...
+Operation completed successfully
+All error types tested successfully!
+
+Why does Python have different types of errors? How can you catch
+multiple types of errors with a single try: only? Note that you
+can’t use type().
+
+mypy will display an error for the faulty code that raises the
+TypeError. That’s its job! So, to test this exception, we need
+to keep this error on purpose.
+
+You have already encountered open() in C. Using it in Python is
+pretty straightforward.
