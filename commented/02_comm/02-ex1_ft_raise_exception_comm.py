@@ -1,7 +1,7 @@
 """
-usando la raise ValueError de lineas 6 y 9, ValueError estandard:"Caught input_temperature error: invalid
+usando la raise ValueError de lineas 9 y 12, ValueError estandard:"Caught input_temperature error: invalid
  literal for int() with base 10: <temp_str>"
-(que solo se activa cuando se usa un string no convertible a integro (try de linea 23)
+(que solo se activa cuando se usa un string no convertible a integro (try de linea 22)
 se cambia por un error definido dentro del parentesis y que será devuelto en "e")
 """
 def input_temperature(temp_str: str = "") -> int:
@@ -24,7 +24,7 @@ def test_temperature() -> None:
         except ValueError  as e:
             #e, (que puede ser cualquier variable pero se utiliza e por error)
             # adquire el valor de error que devuelve el try.
-            print(f"{e}\n")
+            print(f"Caught input_temperature error: {e}\n")
         else:
             print(f"Temperature is now {valid_temp}ºC\n")
 
