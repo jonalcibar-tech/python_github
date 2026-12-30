@@ -12,9 +12,10 @@ class WaterError(GardenError):
 
 
 
-def ft_test_custom_errors() -> None
+def ft_test_custom_errors() -> None:
     print("=== Custom Garden Errors Demo ===")
     print("Testing PlantError")
+    try Planterror(NameError):
 
 
 if __name__ == "__main__":
